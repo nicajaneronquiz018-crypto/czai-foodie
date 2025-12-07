@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Admin Dashboard - Foodie</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-wrapper { max-width:1100px; margin:4rem auto; padding:2rem; background:var(--eye-bal); border-radius:1.2rem;}
+    .admin-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.2rem;}
+    .admin-card { background:var(--pure-white); padding:1.2rem; border-radius:1rem; box-shadow:rgba(0,0,0,0.06) 0 6px 18px; }
+    .admin-actions { display:flex; gap:1rem; }
+    .products-table { width:100%; border-collapse:collapse; margin-top:1rem; }
+    .products-table th, .products-table td { padding:.8rem .6rem; border-bottom:1px solid #f0e6c8; text-align:left; }
+    .small { font-size:.95rem; color:gray; }
+    .input-row { display:flex; gap:1rem; margin-top:.8rem; flex-wrap:wrap; }
+    .input-row input { padding:.7rem .8rem; border-radius:.8rem; border:1px solid var(--gold-finger); width:100%; max-width:260px; }
+    .action-btn { padding:.5rem .8rem; border-radius:.6rem; border:none; cursor:pointer; }
+    .action-btn.edit { background:var(--gold-finger); color:var(--lead); }
+    .action-btn.delete { background:#ff6b6b; color:white; }
+    .top-note { margin-top:.6rem; color:gray; font-size:.95rem;}
+  </style>
+</head>
+<body>
+  <div class="wrapper admin-wrapper">
+    <div class="admin-header">
+      <div>
+        <h2>Admin Dashboard</h2>
+        <p class="small">Add, edit or remove food items. Changes are saved locally (browser).</p>
+      </div>
+      <div class="admin-actions">
+        <button id="signoutBtn" class="btn">Sign out</button>
+        <a href="index.html?admin=1" class="btn">Go to Store</a>
+
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <h3>Add New Food</h3>
+      <div class="input-row" id="addRow">
+        <input type="text" id="pName" placeholder="Food name (e.g. Pancit)" required>
+        <input type="text" id="pPrice" placeholder="Price (number only, e.g. 120)" required>
+        <input type="url" id="pImage" placeholder="Image URL (or leave blank for placeholder)">
+        <button id="addProductBtn" class="btn">Add Food</button>
+      </div>
+      <p class="top-note">Note: price will be stored with ₱ formatted (e.g. ₱120.00). Products saved by admin are stored in browser's localStorage and will appear on the main page.</p>
+    </div>
+
+    <div class="admin-card" style="margin-top:1.2rem;">
+      <h3>Manage Inventory</h3>
+      <table class="products-table" id="productsTable">
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th style="width:200px">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="productsTbody">
+          <!-- rows injected by JS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const isAdmin = localStorage.getItem('isAdmin') === 'true';
+      if (!isAdmin) {
+        alert('You must sign in as admin to access the dashboard.');
+        window.location.href = 'index.html';
+        return;
+      }
+
+      const signoutBtn = document.getElementById('signoutBtn');
+      const addProductBtn = document.getElementById('addProductBtn');
+      const productsTbody = document.getElementById('productsTbody');
+
+      const pName = document.getElementById('pName');
+      const pPrice = document.getElementById('pPrice');
+      const pImage = document.getElementById('pImage');
+
+      const getAdminProducts = () => {
+        try {
+          const raw = localStorage.getItem('adminProducts');
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) { return []; }
+      };
+
+      const setAdminProducts = (arr) => {
+        localStorage.setItem('adminProducts', JSON.stringify(arr));
+      };
+
+      const formatPrice = (val) => {
+        const num = Number(String(val).replace(/[^\d\.]/g,''));
+        return `₱${(isNaN(num) ? 0 : num).toFixed(2)}`;
+      };
+
+      const renderTable = () => {
+        const products = getAdminProducts();
+        productsTbody.innerHTML = '';
+        if (products.length === 0) {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td colspan="4" class="small">No admin-added products yet. Add one above to have it show in the store.</td>`;
+          productsTbody.appendChild(tr);
+          return;
+        }
+        products.forEach(p => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td style="width:80px"><img src="${p.image || 'https://via.placeholder.com/70'}" alt="" style="width:70px; height:70px; object-fit:cover; border-radius:.6rem;"></td>
+            <td><input value="${p.name}" data-id="${p.id}" class="edit-name" style="border:0; font-weight:600; font-size:1rem; background:transparent;"></td>
+            <td><input value="${p.price.replace('₱','')}" data-id="${p.id}" class="edit-price" style="border:0; background:transparent;"></td>
+            <td>
+              <button class="action-btn edit" data-id="${p.id}">Save</button>
+              <button class="action-btn delete" data-id="${p.id}">Delete</button>
+            </td>
+          `;
+          productsTbody.appendChild(tr);
+        });
+      };
+
+      addProductBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const name = pName.value.trim();
+        const priceVal = pPrice.value.trim();
+        const image = pImage.value.trim();
+
+        if (!name || !priceVal) {
+          alert('Please enter name and price');
+          return;
+        }
+
+        const priceNum = Number(String(priceVal).replace(/[^\d\.]/g,''));
+        if (isNaN(priceNum)) {
+          alert('Price must be a number');
+          return;
+        }
+
+        const newProduct = {
+          id: Date.now().toString(),
+          name: name,
+          price: `₱${priceNum.toFixed(2)}`,
+          image: image || 'https://via.placeholder.com/150'
+        };
+
+        const products = getAdminProducts();
+        products.unshift(newProduct);
+        setAdminProducts(products);
+        pName.value = ''; pPrice.value = ''; pImage.value = '';
+        renderTable();
+        alert('Product added (saved locally). Open the main page to see it in the menu.');
+      });
+
+      productsTbody.addEventListener('click', (e) => {
+        const id = e.target.getAttribute('data-id');
+        if (!id) return;
+        let products = getAdminProducts();
+        const idx = products.findIndex(pp => pp.id === id);
+        if (idx === -1) return;
+
+        if (e.target.classList.contains('delete')) {
+          if (!confirm('Delete this product?')) return;
+          products.splice(idx,1);
+          setAdminProducts(products);
+          renderTable();
+          return;
+        }
+
+        if (e.target.classList.contains('edit')) {
+          const row = e.target.closest('tr');
+          const newName = row.querySelector('.edit-name').value.trim();
+          const newPriceRaw = row.querySelector('.edit-price').value.trim();
+          if (!newName || !newPriceRaw) {
+            alert('Name and Price required');
+            return;
+          }
+          const priceNum = Number(String(newPriceRaw).replace(/[^\d\.]/g,''));
+          if (isNaN(priceNum)) {
+            alert('Price must be numeric');
+            return;
+          }
+          products[idx].name = newName;
+          products[idx].price = `₱${priceNum.toFixed(2)}`;
+          setAdminProducts(products);
+          renderTable();
+          alert('Saved');
+          return;
+        }
+      });
+
+      signoutBtn.addEventListener('click', () => {
+        localStorage.removeItem('isAdmin');
+        alert('Signed out');
+        window.location.href = 'index.html';
+      });
+
+      renderTable();
+    })();
+  </script>
+</body>
+</html>

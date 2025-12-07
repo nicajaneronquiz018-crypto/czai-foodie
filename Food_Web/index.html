@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ADMIN MODE BANNER -->
+<div id="adminBanner" style="
+  display:none;
+  width:100%;
+  background:#ffcc00;
+  color:#333;
+  padding:12px 0;
+  text-align:center;
+  font-weight:700;
+  font-size:1.1rem;
+">
+  Welcome Admin — You are viewing the store in Admin Mode
+</div>
+<!-- GO BACK TO DASHBOARD BUTTON (Admin Only) -->
+<a id="backToDashboardBtn"
+   href="admin-dashboard.html"
+   style="
+    display:none;
+    margin:10px auto;
+    text-align:center;
+    width:200px;
+    background:#333;
+    color:#fff;
+    padding:10px 15px;
+    border-radius:6px;
+    font-weight:600;
+    text-decoration:none;
+    display:block;
+   ">
+   ← Go Back to Dashboard
+</a>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Food Delivery Web</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <!-- HEADER PART -->
+  <header>
+    <nav class="navbar flex between wrapper">
+      <a href="#" class="logo">Czai Foodie.</a>
+
+      <div class="destop-action flex gap-2">
+        <a href="#" class="cart-icon">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-value">0</span>
+        </a>
+
+        <!-- Sign in opens modal -->
+        <a href="#" id="signinBtn" class="btn signin-open">
+          Sign in
+          &nbsp;
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        </a>
+
+        <a href="#" class="hamburger">
+          <i class="fa-solid fa-bars"></i>
+        </a>
+      </div>
+
+      <!-- mobile menu-->
+      <ul class="mobile-menu">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Menu</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contacts</a></li>
+        <li>
+          <a href="#" class="btn signin-open">
+            Sign in
+            &nbsp;
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Section Part-->
+  <main>
+    <section>
+      <div class="hero-section flex swapper gap-4">
+        <div class="content">
+          <h1>Enjoy Your Delicious <span>Food</span></h1>
+          <p class="para">We will fill your tummy with delicious <br>food with fast Delivery.</p>
+          <div class="flex gap-2">
+            <a href="#" class="btn"> Order now</a>
+            <a href="#" class="social-icon"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" class="social-icon"><i class="fa-brands fa-google-plus-g"></i></a>
+          </div>
+        </div>
+        <div class="image-container">
+          <img src="images/delivery-boy.png" alt="delivery boy">
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrapper p-top">
+        <div class="text-center">
+          <h5>Oor Services</h5>
+          <h2>How does it work?</h2>
+        </div>
+
+        <div class="flex text-center mt-4 gap-4">
+          <div class="service-card">
+            <div class="images-container"><img src="images/easy-to-order.png" alt=""></div>
+            <h3>Easy To Order</h3>
+            <p>You only need a few steps in ordering food.</p>
+          </div>
+          <div class="service-card">
+            <div class="images-container"><img src="images/best-quality.png" alt=""></div>
+            <h3>Best Quality</h3>
+            <p>Masarap kahit walang tinda.</p>
+          </div>
+          <div class="service-card">
+            <div class="images-container"><img src="images/fast-delivery.png" alt=""></div>
+            <h3>PasPas pa sa imoha ilong</h3>
+            <p>Mabilis kahit walang motor.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrapper p-top">
+        <div class="text-center">
+          <h5>Our Menu</h5>
+          <h2>The Most Papular</h2>
+        </div>
+
+        <div class="card-list text-center flex mt-4 gap-3">
+          <!-- product cards injected here by main.js -->
+        </div>
+
+        <!-- CART TAB-->
+        <div class="cart-tab">
+          <h3>Your Cart</h3>
+          <div class="cart-list"></div>
+
+          <div class="total-container">
+            <h4>Total</h4>
+            <h4 class="cart-total">₱0.00</h4>
+          </div>
+
+          <div class="btn-container flex gap-2">
+            <a href="#" class="btn close-btn">Close</a>
+            <a href="#" class="btn checkout-btn">Check out</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrapper p-top flex gap-3">
+        <div class="image-container">
+          <img src="images/delivery-boy-with-phone.png" alt="">
+        </div>
+        <div class="review-container">
+          <h5>Our reviews</h5>
+          <h2>What they say?</h2>
+
+          <div class="swiper mySwiper">
+            <div class="swiper-wrapper mt-4">
+              <div class="swiper-slide">
+                <div class="flex gap-2">
+                  <div class="profile"><img src="images/profile1.jpeg" alt=""></div>
+                  <div>
+                    <h4>Juns roel</h4>
+                    <div class="mt-half">
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                    </div>
+                  </div>
+                </div>
+                <p class="para">lami kaayu inyoha sud an maka hubog!!</p>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="flex gap-2">
+                  <div class="profile"><img src="images/profile2.jpeg" alt=""></div>
+                  <div>
+                    <h4>Kent pogi</h4>
+                    <div class="mt-half">
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                    </div>
+                  </div>
+                </div>
+                <p class="para">fast deliver boy i love you</p>
+              </div>
+            </div>
+
+            <div class="flex between">
+              <a href="swiper" class="arrow" id="prev"><i class="fa-solid fa-arrow-left"></i></a>
+              <a href="swiper" class="arrow" id="next"><i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- other sections omitted for brevity (keep your existing HTML) -->
+
+  </main>
+
+  <!-- Sign-in Modal (hooks to style.css signin-modal styles you already have) -->
+  <div class="signin-modal" id="signinModal" aria-hidden="true">
+    <div class="signin-box" role="dialog" aria-modal="true" aria-labelledby="signinTitle">
+      <h2 id="signinTitle">Admin Sign In</h2>
+      <form class="signin-form" id="signinForm">
+        <label>
+          Username
+          <input type="text" id="signinUser" autocomplete="username" required>
+        </label>
+        <label>
+          Password
+          <input type="password" id="signinPass" autocomplete="current-password" required>
+        </label>
+        <div class="signin-actions">
+          <button type="button" class="btn close-signin">Close</button>
+          <button type="submit" class="btn">Sign in</button>
+        </div>
+      </form>
+      
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-container">
+      <div class="flex wrapper gap-4">
+        <div class="footer-rwapper">
+          <a href="#" class="logo">Tindahan Ni Czai</a>
+          <p class="mt-one-half">Affordable for shipping Fee ...</p>
+        </div>
+        <!-- other footer columns -->
+      </div>
+    </div>
+  </footer>
+  
+
+  <input type="tel" name="contact" required>
+<input type="text" name="contact" id="contactNumber" maxlength="11" required>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+</body>
+</html>

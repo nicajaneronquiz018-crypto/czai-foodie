@@ -1,0 +1,36 @@
+<?php
+// admin_login.php
+session_start();
+require 'db.php';
+
+$err = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $username = $_POST['username'] ?? '';
+    $password = $_POST['password'] ?? '';
+
+    $stmt = $pdo->prepare("SELECT id, password_hash FROM admins WHERE username = ?");
+    $stmt->execute([$username]);
+    $admin = $stmt->fetch();
+
+    if ($admin && password_verify($password, $admin['password_hash'])) {
+        $_SESSION['admin_id'] = $admin['id'];
+        header('Location: admin_panel.php');
+        exit;
+    } else {
+        $err = 'Invalid username or password';
+    }
+}
+?>
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Admin Login</title></head>
+<body>
+  <h2>Admin Login</h2>
+  <?php if($err): ?><p style="color:red;"><?=htmlspecialchars($err)?></p><?php endif; ?>
+  <form method="post">
+    <label>Username: <input name="username" required></label><br>
+    <label>Password: <input type="password" name="password" required></label><br>
+    <button type="submit">Login</button>
+  </form>
+</body>
+</html>
